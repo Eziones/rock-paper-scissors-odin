@@ -9,4 +9,9 @@ const getComputerChoice = () => {
   }
 }
 
+const getHumanChoice = () => {
+  return prompt('Choose your move !')
+}
+
 console.log(getComputerChoice())
+console.log(getHumanChoice())
