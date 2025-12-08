@@ -1,6 +1,14 @@
 let humanScore = 0
 let computerScore = 0
 
+const displayMessage = (message) => {
+  messageElem.textContent = message
+}
+
+const displayScore = () => {
+  scoreElem.textContent = 'You ' + humanScore + ' - ' + computerScore + ' Computer'
+}
+
 const getComputerChoice = () => {
   const choice = Math.floor(Math.random() * 3)
   if (choice === 0) {
@@ -12,67 +20,91 @@ const getComputerChoice = () => {
   }
 }
 
-const getHumanChoice = () => {
-  return prompt('Choose your move !')
-}
-
-
 const playRound = (humanChoice, computerChoice) => {
   let move = humanChoice.toLowerCase()
+  let message = ''
+
   if (move === 'rock') {
     if (computerChoice === 'paper') {
-      console.log('You lose! Paper beats Rock')
+      message = 'You lose! Paper beats Rock'
       computerScore++
     } else if (computerChoice === 'scissors') {
-      console.log('You win! Rock beats Scissors')
+      message = 'You win! Rock beats Scissors'
       humanScore++
     } else {
-      console.log("Draw !")
+      message = "Draw !"
     }
   } else if (move === "paper") {
     if (computerChoice === 'scissors') {
-      console.log('You lose! Scissors beat Paper')
+      message = 'You lose! Scissors beat Paper'
       computerScore++
     } else if (computerChoice === 'rock') {
-      console.log('You win! Paper beats Rock')
+      message = 'You win! Paper beats Rock'
       humanScore++
     } else {
-      console.log("Draw !")
+      message = "Draw !"
     }
   } else if (move === "scissors") {
     if (computerChoice === 'rock') {
-      console.log('You lose! Rock beats Scissors')
+      message = 'You lose! Rock beats Scissors'
       computerScore++
     } else if (computerChoice === 'paper') {
-      console.log('You win! Scissors beat Paper')
+      message = 'You win! Scissors beat Paper'
       humanScore++
     } else {
-      console.log("Draw !")
+      message = "Draw !"
     }
   }
+
+  displayMessage(message)
 }
 
-const playGame = () => {
-  for (let i = 0; i < 5; i++) {
-    const computerChoice = getComputerChoice();
-    const humanChoice = getHumanChoice();
-    playRound(humanChoice, computerChoice)
-  }
+const playGame = (humanChoice) => {
+  playRound(humanChoice, getComputerChoice())
 
-  if(humanScore > computerScore) {
-    console.log('You win!')
-  } else if (humanScore < computerScore) {
-    console.log('You lose!');
-  } else {
-    console.log('It\'s a draw !');
+  displayScore()
+  if (humanScore === 5 || computerScore === 5) {
+    if (humanScore === 5) {
+      displayMessage('You win the game !')
+    } else if (computerScore === 5) {
+      displayMessage('Computer wins the game !');
+    }
+    rockButton.disabled = true
+    paperButton.disabled = true
+    scissorsButton.disabled = true
   }
-  console.log('----------------------------------')
-  console.log('Final Score:')
-  console.log('You ' + humanScore + ' - ' + computerScore + ' Computer')
 }
+
+const rockButton = document.createElement('button');
+const paperButton = document.createElement('button');
+const scissorsButton = document.createElement('button');
+
+rockButton.textContent = 'Rock'
+paperButton.textContent = 'Paper'
+scissorsButton.textContent = 'Scissors'
+
+rockButton.addEventListener('click', () => {
+  playGame('rock')
+})
+
+paperButton.addEventListener('click', () => {
+  playGame('paper')
+})
+
+scissorsButton.addEventListener('click', () => {
+  playGame('scissors')
+})
+
+document.body.appendChild(rockButton)
+document.body.appendChild(paperButton)
+document.body.appendChild(scissorsButton)
+
+const messageElem = document.createElement('div')
+document.body.appendChild(messageElem)
+
+const scoreElem = document.createElement('div')
+document.body.appendChild(scoreElem)
 
 // const computerChoice = 'scissors';
 
 // playRound(humanChoice, computerChoice);
-
-playGame()
